@@ -1,7 +1,9 @@
+import pytest
 from playwright.sync_api import Page, expect
 import os
+import random
 
-
+#@pytest.mark.skip
 def test_power_app_flow(page: Page):
     page.goto(
         "https://apps.powerapps.com/play/e/4d750f69-e41e-eef2-9f2d-0a1a538a9c00/"
@@ -47,7 +49,8 @@ def test_power_app_flow(page: Page):
                 except Exception:
                     handle = checkbox.element_handle()
                     if handle:
-                        handle.evaluate("el => { el.checked = true; el.dispatchEvent(new Event('change', {bubbles:true})); }")
+                        handle.evaluate(
+                            "el => { el.checked = true; el.dispatchEvent(new Event('change', {bubbles:true})); }")
         except Exception:
             pass
         page.wait_for_timeout(500)
@@ -62,11 +65,8 @@ def test_power_app_flow(page: Page):
             except Exception:
                 handle = chargeback_checkbox.element_handle()
                 if handle:
-                    handle.evaluate("el => { el.checked = true; el.dispatchEvent(new Event('change', {bubbles:true})); }")
+                    handle.evaluate(
+                        "el => { el.checked = true; el.dispatchEvent(new Event('change', {bubbles:true})); }")
     except Exception:
         pass
     page.wait_for_timeout(1000)
-
-    # Optionally, add assertion for product name or result validation here
-    # result = frame.locator("selector-for-product-name").inner_text()
-    # assert result == "Expected Product Name"

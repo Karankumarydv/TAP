@@ -1,4 +1,0 @@
-base_url: "https://apps.powerapps.com/play/e/4d750f69-e41e-eef2-9f2d-0a1a538a9c00/a/fcc3ef5c-bc5c-4a8a-9805-e2931139bbbc?tenantId=16532572-d567-4d67-8727-f12f7bb6aed3&hint=39c10ab4-aac6-4714-9a08-ce03b01e6137&sourcetime=1759308243659&source=portal"
-browser: "chromium"
-headless: false
-timeout: 15000
